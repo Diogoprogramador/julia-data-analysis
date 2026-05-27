@@ -578,7 +578,7 @@ end
 # 4. RELATÓRIO E EXPORTAÇÃO
 # ============================================================================
 
-function salvar_relatorio(ds::Dataset, caminho::String="dados/relatorio_dados.txt")
+function salvar_relatorio(ds::Dataset, caminho::String=joinpath(@__DIR__, "relatorio_dados.txt"))
     println("\n  Salvando relatório em '$(caminho)'...")
 
     gasto_total = ds.gastos_alimentacao .+ ds.gastos_transporte .+ ds.gastos_lazer .+ ds.gastos_saude .+ ds.gastos_educacao
@@ -752,7 +752,7 @@ function main()
     println("\n" * "=" ^ 60)
     println("  ANÁLISE CONCLUÍDA COM SUCESSO!")
     println("  Arquivos gerados:")
-    println("    - dados/relatorio_dados.txt")
+    println("    - relatorio_dados.txt")
     println("=" ^ 60)
     println()
 end
