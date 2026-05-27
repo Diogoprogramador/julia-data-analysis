@@ -1,104 +1,138 @@
-# 📊 Análise de Dados em Julia
+# Analise de Dados Avancada em Julia
 
-Projeto completo de análise de dados utilizando Julia com visualizações ASCII impressionantes.
+Projeto profissional de analise de dados em Julia com estatistica avancada, machine learning, series temporais e visualizacoes ASCII.
 
-## 🚀 Sobre o Projeto
+## Sobre o Projeto
 
-Este projeto realiza uma análise compreensiva de dados simulados de consumidores brasileiros, incluindo:
-- Dados demográficos (idade, gênero, cidade)
-- Informações financeiras (salário, score de crédito)
-- Hábitos de consumo (alimentação, transporte, lazer)
+Este projeto realiza uma analise exploratoria completa de dados de vendas de uma empresa brasileira, cobrindo:
 
-**Diferencial:** Visualizações totalmente em ASCII usando apenas bibliotecas padrão do Julia!
+- **Estatistica Descritiva**: Media, mediana, desvio padrao, assimetria, curtose
+- **Analise de Correlacao**: Matriz de Pearson com classificacao de intensidade
+- **Regressao Linear**: Minimos quadrados com R2, teste t e interpretacao
+- **Clustering (K-Means)**: Segmentacao de clientes por comportamento
+- **Series Temporais**: Tendencia, sazonalidade e media movel
+- **Testes de Hipoteses**: Teste t de Welch e teste de correlacao
+- **Deteccao de Outliers**: Metodo IQR com limites automaticos
+- **Visualizacoes ASCII**: Histogramas, box plots, heatmaps, graficos de linha
 
-## 📋 Estrutura do Projeto
+**Zero dependencias externas** - usa apenas bibliotecas padrao do Julia!
+
+## Estrutura do Projeto
 
 ```
-analise_dados_julia/
-├── analise_com_graficos.jl    # Script principal com visualizações
-├── Project.toml               # Dependências do projeto
-├── README.md                  # Este arquivo
-├── LICENSE                    # Licença MIT
-└── .gitignore                 # Arquivos ignorados
+julia-data-analysis/
+├── src/
+│   ├── main.jl                 # Script principal (executa tudo)
+│   ├── analise_avancada.jl     # Modulos de analise completos
+│   ├── visualizacoes.jl        # Visualizacoes ASCII avancadas
+│   └── demo_visualizacoes.jl   # Demo das visualizacoes
+├── dados/
+│   └── vendas_dataset.csv      # Dataset gerado (apos execucao)
+├── resultados/
+│   └── relatorio_analise.txt   # Relatorio executivo (apos execucao)
+├── analise_com_graficos.jl     # Script original (basico)
+├── Project.toml                # Metadados do projeto
+├── LICENSE                     # Licenca MIT
+└── README.md
 ```
 
-## 🛠️ Tecnologias Utilizadas
+## Pre-requisitos
 
-- **Julia 1.8+** - Linguagem principal
-- **Bibliotecas padrão:** Random, Statistics, Printf, Dates
-- **Visualizações ASCII** customizadas
-
-## 📦 Como Executar
-
-### Pré-requisitos
 - Julia 1.8 ou superior
 
-### Executar análise
+## Como Executar
+
+### Analise completa (recomendado)
+```bash
+cd julia-data-analysis
+julia src/analise_avancada.jl
+```
+
+### Demo de visualizacoes
+```bash
+julia src/demo_visualizacoes.jl
+```
+
+### Script original (basico)
 ```bash
 julia analise_com_graficos.jl
 ```
 
-## � Análises e Visualizações
+## Modulos de Analise
 
-### 📈 Visualizações Criadas
-- **Histogramas:** Idade, Salário, Score de Crédito
-- **Gráficos de Barras:** Distribuição por gênero e cidade
-- **Gráficos de Dispersão:** Correlações entre variáveis
-- **Relatório:** Arquivo texto com estatísticas completas
+### 1. Estatisticas Descritivas
+Calcula todas as metricas fundamentais: media, mediana, desvio padrao, variancia, quartis, IQR, coeficiente de variacao, assimetria e curtose.
 
-### � Insights Gerados
-- Estatísticas descritivas completas
-- Análise por grupos demográficos
-- Correlações entre variáveis
-- Distribuições e padrões de consumo
+### 2. Deteccao de Outliers
+Identifica valores anomalos usando o metodo IQR (Interquartile Range) com limites Q1 - 1.5*IQR e Q3 + 1.5*IQR.
 
-## 🎯 Características Especiais
+### 3. Matriz de Correlacao
+Calcula correlacoes de Pearson entre todas as variaveis numericas e classifica a intensidade (forte, moderada, fraca).
 
-✅ **Sem dependências externas** - Usa apenas bibliotecas padrão  
-✅ **Visualizações ASCII** - Gráficos impressionantes no terminal  
-✅ **Análise completa** - Estatística descritiva e inferencial  
-✅ **Código limpo** - Bem documentado e modular  
-✅ **Cross-platform** - Funciona em qualquer sistema com Julia  
+### 4. Regressao Linear
+Implementacao manual de regressao linear por minimos quadrados com:
+- Coeficientes (intercepto e inclinacao)
+- R2 e R2 ajustado
+- Erro padrao e estatistica t
+- Interpretacao automatica
 
-## 📁 Arquivos Gerados
+### 5. Analise de Clusters (K-Means)
+Algoritmo K-Means implementado do zero com:
+- Inicializacao aleatoria de centroides
+- Convergencia por iteracao
+- Perfil detalhado de cada cluster
+- Calculo de inercia
 
-Ao executar o script:
-- `relatorio_completo.txt` - Resumo estatístico detalhado
-- Visualizações ASCII diretamente no terminal
+### 6. Series Temporais
+- Agregacao mensal de receita
+- Calculo de tendencia linear
+- Media movel de 3 periodos
+- Visualizacao de evolucao temporal
 
-## 🤝 Contribuições
+### 7. Testes de Hipoteses
+- Teste t de Welch para amostras independentes
+- Teste de significancia de correlacao
+- Calculo de graus de liberdade (Welch-Satterthwaite)
 
-Contribuições são bem-vindas! Para contribuir:
+### 8. Visualizacoes ASCII
+Modulo completo de graficos no terminal:
+- Histogramas com gradiente
+- Box plots com outliers
+- Heatmaps de correlacao
+- Graficos de linhas (series temporais)
+- Dashboard de KPIs
 
-1. Fork este repositório
-2. Crie uma branch (`git checkout -b feature/nova-analise`)
-3. Commit suas mudanças (`git commit -am 'Adicionando nova análise'`)
-4. Push para a branch (`git push origin feature/nova-analise`)
-5. Abra um Pull Request
-
-## 📝 Exemplo de Saída
+## Exemplo de Saida
 
 ```
-📊 Distribuição de Idades
-========================================
-[  18.0 -   24.2) │█████████████████████████████████████│ 110
-[  24.2 -   30.4) │███████████████████████████████│ 96
-[  30.4 -   36.6) │███████████████████████████████│ 95
-...
+╔══════════════════════════════════════════════════════════════╗
+║  Estatisticas: Receita (R$)                                 ║
+╠══════════════════════════════════════════════════════════════╣
+║  N (observacoes)   :       2000                             ║
+║  Media             :    8542.35                             ║
+║  Mediana           :    7891.20                             ║
+║  Desvio Padrao     :    4521.67                             ║
+║  Coef. Variacao    :    52.93%                              ║
+╚══════════════════════════════════════════════════════════════╝
 ```
 
-## � Principais Insights
+## Arquivos Gerados
 
-O projeto demonstra:
-- **Distribuição Demográfica:** Análise de idade, gênero e localização
-- **Comportamento Financeiro:** Padrões de gastos e salários
-- **Correlações:** Relações entre diferentes variáveis
-- **Segmentação:** Análise por grupos demográficos
+Apos executar a analise:
+- `dados/vendas_dataset.csv` - Dataset completo com 2000 registros
+- `resultados/relatorio_analise.txt` - Relatorio executivo em texto
 
-## 📞 Contato
+## Tecnologias
 
-- **GitHub:** @seu-usuario
+- **Julia 1.8+** - Linguagem de programacao
+- **Bibliotecas padrao**: Random, Statistics, Printf, Dates, LinearAlgebra
+- **Algoritmos**: Regressao Linear, K-Means, Testes Estatisticos
+- **Visualizacao**: ASCII art profissional sem dependencias
+
+## Contato
+
+- **GitHub:** @Diogoprogramador
 
 ---
 
-**Nota:** Este é um projeto educacional para demonstrar capacidades de análise de dados em Julia. Os dados são simulados e não representam informações reais.
+Projeto educacional demonstrando capacidades de analise de dados e ciencia de dados em Julia puro.

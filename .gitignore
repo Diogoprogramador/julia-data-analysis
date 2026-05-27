@@ -1,0 +1,24 @@
+# Julia generated files
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+deps/src/
+deps/usr/
+docs/build/
+Manifest.toml
+
+# Output files (regenerated on each run)
+dados/vendas_dataset.csv
+resultados/relatorio_analise.txt
+relatorio_com_barras.txt
+relatorio_completo.txt
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
